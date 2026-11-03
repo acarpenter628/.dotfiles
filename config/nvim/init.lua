@@ -872,8 +872,8 @@ require('lazy').setup({
                 require('telescope.actions').results_scrolling_left(prompt_bufnr)
                 require('telescope.actions').preview_scrolling_left(prompt_bufnr)
                 end,
-              ["<C-o>"] = require('telescope.actions').cycle_history_next,
-              ["<C-i>"] = require('telescope.actions').cycle_history_prev,
+              ["<C-i>"] = require('telescope.actions').cycle_history_next,
+              ["<C-o>"] = require('telescope.actions').cycle_history_prev,
               ["<C-?>"] = "which_key",
             },
             n = {
