@@ -929,7 +929,6 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sm', builtin.marks, { desc = '[S]earch [M]arks' })
       vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
       -- builtin.search_history doesn't seem useful - it's just in the current buffer, doesn't put it into telescope
-      -- ABC TODO undo history?  Sounds like a need a new plugin for that (unless I can just put it in the quickfix list and search that?)
 
       -- Slightly advanced example of overriding default behavior and theme -- Disabled this, just use the default
       -- vim.keymap.set('n', '<leader>/', function()
@@ -951,7 +950,8 @@ require('lazy').setup({
       end, { desc = '[S]earch [/] in Open Files' })
 
 
-      vim.keymap.set('n', '<leader>sz', function() builtin.grep_string{grep_open_files = true, shorten_path = true, word_match = "-w", only_sort_text = true, search = '' } end, { desc = 'Fu[z]zy [S]earch in Open Files' })
+      -- ABC TODO maybe make the above fuzzy search open files, this fuzzy search any file, and <leader>saz fuzzy search all all files
+      vim.keymap.set('n', '<leader>sz', function() builtin.grep_string{path_display = { "filename_first" }, grep_open_files = true,  search = '' } end, { desc = 'Fu[z]zy [S]earch in Open Files' })
 
       --  ABC TODO NOW lazyvim has a hotkey to toggle searching hidden/ignored files, do I want that??
       vim.keymap.set('n', '<leader>saa', function() builtin.find_files{no_ignore=true, hidden=true, follow=true} end, { desc = '[S]earch [A]ll [A]ll Files (with symlinks)' })
@@ -960,7 +960,7 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>saw', function() builtin.grep_string{ vimgrep_arguments = { 'rg', '--color=never', '--no-heading', '--with-filename', '--line-number', '--column', '--smart-case', '-uu' }} end, { desc = '[S]earch [A]ll [W]ord' })
 
       -- The main project tree is too big for this, but it seems to work in my notes folder
-      vim.keymap.set('n', '<leader>saz', function() builtin.grep_string{ shorten_path = true, word_match = "-w", only_sort_text = true, search = '' } end, { desc = '[S]earch Fu[z]zy' })
+      vim.keymap.set('n', '<leader>saz', function() builtin.grep_string{path_display = { "filename_first" },  search = '' } end, { desc = 'Fu[z]zy [S]earch [A]ll files (except hidden/ingored)' })
 
     end,
   },
