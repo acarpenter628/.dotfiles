@@ -93,6 +93,10 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 
+-- Swap ` and ' 
+vim.keymap.set({'n', 'v'}, "'", "`", {noremap = true,})
+vim.keymap.set({'n', 'v'}, "`", "'", {noremap = true,})
+
 -- Make word wrap easier
 vim.keymap.set({'n', 'v'}, 'j', 'gj', {noremap = true,})
 vim.keymap.set({'n', 'v'}, 'k', 'gk', {noremap = true,}) 
