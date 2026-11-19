@@ -922,16 +922,16 @@ require('lazy').setup({
       local builtin = require 'telescope.builtin'
       vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
       vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
-      vim.keymap.set('n', '<leader>sf', function() builtin.find_files{hidden=true, follow=true} end, { desc = '[S]earch [F]iles' })
+      vim.keymap.set('n', '<leader>sf', function() builtin.find_files{path_display = { "filename_first" }, hidden=true, follow=true} end, { desc = '[S]earch [F]iles' })
       vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[S]earch [S]elect Telescope' })
-      vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
-      vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
+      vim.keymap.set('n', '<leader>sw', function()builtin.grep_string{path_display = { "filename_first" }} end, { desc = '[S]earch current [W]ord' })
+      vim.keymap.set('n', '<leader>sg', function()builtin.live_grep{path_display = { "filename_first" }} end, { desc = '[S]earch by [G]rep' })
       vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
       vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
       vim.keymap.set('n', '<leader>sj', builtin.jumplist, { desc = '[S]earch [J]umplist' })
       vim.keymap.set('n', '<leader>sm', builtin.marks, { desc = '[S]earch [M]arks' })
-      vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+      vim.keymap.set('n', '<leader><leader>', function()builtin.buffers{path_display = { "filename_first" }} end, { desc = '[ ] Find existing buffers' })
       -- builtin.search_history doesn't seem useful - it's just in the current buffer, doesn't put it into telescope
 
       -- Slightly advanced example of overriding default behavior and theme -- Disabled this, just use the default
@@ -958,10 +958,10 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sz', function() builtin.grep_string{path_display = { "filename_first" }, grep_open_files = true,  search = '' } end, { desc = 'Fu[z]zy [S]earch in Open Files' })
 
       --  ABC TODO NOW lazyvim has a hotkey to toggle searching hidden/ignored files, do I want that??
-      vim.keymap.set('n', '<leader>saa', function() builtin.find_files{no_ignore=true, hidden=true, follow=true} end, { desc = '[S]earch [A]ll [A]ll Files (with symlinks)' })
-      vim.keymap.set('n', '<leader>saf', function() builtin.find_files{no_ignore=true, hidden=true} end, { desc = '[S]earch [A]ll [F]iles' })
-      vim.keymap.set('n', '<leader>sag', function() builtin.live_grep{ vimgrep_arguments = { 'rg', '--color=never', '--no-heading', '--with-filename', '--line-number', '--column', '--smart-case', '-uu' }} end, { desc = '[S]earch [A]ll [G]rep' })
-      vim.keymap.set('n', '<leader>saw', function() builtin.grep_string{ vimgrep_arguments = { 'rg', '--color=never', '--no-heading', '--with-filename', '--line-number', '--column', '--smart-case', '-uu' }} end, { desc = '[S]earch [A]ll [W]ord' })
+      vim.keymap.set('n', '<leader>saa', function() builtin.find_files{path_display = { "filename_first" }, no_ignore=true, hidden=true, follow=true} end, { desc = '[S]earch [A]ll [A]ll Files (with symlinks)' })
+      vim.keymap.set('n', '<leader>saf', function() builtin.find_files{path_display = { "filename_first" }, no_ignore=true, hidden=true} end, { desc = '[S]earch [A]ll [F]iles' })
+      vim.keymap.set('n', '<leader>sag', function() builtin.live_grep{path_display = { "filename_first" },  vimgrep_arguments = { 'rg', '--color=never', '--no-heading', '--with-filename', '--line-number', '--column', '--smart-case', '-uu' }} end, { desc = '[S]earch [A]ll [G]rep' })
+      vim.keymap.set('n', '<leader>saw', function() builtin.grep_string{path_display = { "filename_first" },  vimgrep_arguments = { 'rg', '--color=never', '--no-heading', '--with-filename', '--line-number', '--column', '--smart-case', '-uu' }} end, { desc = '[S]earch [A]ll [W]ord' })
 
       -- The main project tree is too big for this, but it seems to work in my notes folder
       vim.keymap.set('n', '<leader>saz', function() builtin.grep_string{path_display = { "filename_first" },  search = '' } end, { desc = 'Fu[z]zy [S]earch [A]ll files (except hidden/ingored)' })
