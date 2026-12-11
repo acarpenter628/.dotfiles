@@ -127,7 +127,7 @@ export LESS="-Ri"
 
 bind "set completion-ignore-case on"  # Tab completion ignores case
 export GIT_COMPLETION_IGNORE_CASE=1  # Tab completion ignores case in git branch names  # Doesn't seem to work
-bind '"\C-a": edit-and-execute-command' # <C-a> to open current line in nvim
+# bind '"\C-a": edit-and-execute-command' # <C-a> to open current line in nvim
 set -o ignoreeof # Ctrl D doesn't exit the shell 
 
 stty -ixon  # disable flow control, but I don't remember why I thought this was important.  Maybe so I didn't accidentally C-s it?  Frees up C-q for binding to edit-and-execute-command

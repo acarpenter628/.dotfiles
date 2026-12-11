@@ -1,15 +1,14 @@
 #!/bin/bash
 ############################
-# .make.sh
 # This script creates symlinks from the home directory to any desired dotfiles in ~/dotfiles
 ############################
 
 ########## Variables
 
 dir=$HOME/.dotfiles                    # dotfiles directory
-olddir=$HOME/.backup_dotfiles             # old dotfiles backup directory
+olddir=$HOME/.backup_dotfiles          # old dotfiles backup directory
 # list of files/folders to symlink in homedir
-files="bashrc bash_aliases"
+files="bashrc bash_aliases inputrc"
 dirs="config/nvim config/ranger config/zellij config/wezterm"
 
 ##########
@@ -22,6 +21,7 @@ echo "done"
 mkdir -p "$HOME/.config"
 
 # move any existing dotfiles in homedir to dotfiles_old directory, then create symlinks from the homedir to any files in the $HOME/dotfiles directory specified in $files
+# Files
 for file in $files; do
    touch $HOME/.$file
    echo "Moving .$file from $HOME to $olddir"
@@ -31,6 +31,7 @@ for file in $files; do
    ln -s $dir/$file $HOME/.$file
 done
 
+# Directories
 for file in $dirs; do
    echo "Moving .$file from $HOME to $olddir"
    mkdir -p $HOME/.$file

@@ -94,8 +94,13 @@ vim.g.maplocalleader = ' '
 
 
 -- Swap ` and ' 
-vim.keymap.set({'n', 'v'}, "'", "`", {noremap = true,})
-vim.keymap.set({'n', 'v'}, "`", "'", {noremap = true,})
+-- This breaks which-key
+-- vim.keymap.set({'n', 'v'}, "'", "`", {noremap = true,})
+-- vim.keymap.set({'n', 'v'}, "`", "'", {noremap = true,})
+-- I can only have one of these or it becomes a circular mapping for some reason.  I can deal with just jumping to the position.  
+-- If I want the mark at the beginning, I'll put it at the beginning
+vim.keymap.set('n', "'", '<Cmd>lua require("which-key").show("`", { mode = "n" })<CR>', {noremap = true, silent = true })
+-- vim.keymap.set('n', "`", '<Cmd>lua require("which-key").show("\'", { mode = "n" })<CR>', {noremap = true, silent = true })
 
 -- Make word wrap easier
 vim.keymap.set({'n', 'v'}, 'j', 'gj', {noremap = true,})
@@ -139,7 +144,7 @@ vim.opt.foldmethod = "indent"
 -- Regular Ctrl V paste from the register?  Do I want this?  Is there something else I should make it?  I thought <C-p>, but that's previous
 vim.keymap.set({'i', 'c'}, '<C-v>', '<C-r>"')
 
--- ABC TODO Unjoin?  Example: :%s/,/,\r/g splits a line at every comma.  Visual mode also
+-- ABC TODO Unjoin?  Example: :%s/,/,\r/g splits a line at every comma.  Visual mode also.  Maybe I can just git gud at search and remember that, it's not complicated
 
 -- Restore old Q functionality
 vim.keymap.set('n', 'Q', function()

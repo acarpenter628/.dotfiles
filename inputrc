@@ -1,0 +1,10 @@
+set editing-mode vi
+set show-mode-in-prompt on
+set vi-ins-mode-string "(ins) \1\e[6 q\2"
+set vi-cmd-mode-string "(mov) \1\e[2 q\2"
+
+
+
+
+# to reload:  bind -f ~/.inputrc 
+
